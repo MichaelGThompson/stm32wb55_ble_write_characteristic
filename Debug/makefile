@@ -72,7 +72,7 @@ main-build: wb55_ble_003.elf secondary-outputs
 
 # Tool invocations
 wb55_ble_003.elf wb55_ble_003.map: $(OBJS) $(USER_OBJS) /Users/mgt/Development/wb55_ble_003/STM32WB55RGVX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "wb55_ble_003.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"/Users/mgt/Development/wb55_ble_003/STM32WB55RGVX_FLASH.ld" --specs=nosys.specs -Wl,-Map="wb55_ble_003.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+	arm-none-eabi-gcc -o "wb55_ble_003.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"/Users/mgt/Development/wb55_ble_003/STM32WB55RGVX_FLASH.ld" --specs=nosys.specs -Wl,-Map="wb55_ble_003.map" -Wl,--gc-sections -static -z noexecstack --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 

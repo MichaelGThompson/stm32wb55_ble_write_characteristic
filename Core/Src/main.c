@@ -218,8 +218,9 @@ void PeriphCommonClock_Config(void)
 /* USER CODE BEGIN 4 */
 static void Process_BLE_Command(void)
 {
-	uint8_t command = Custom_APP_Get_RxBuffer();
-	process_command(command, NULL);
+	uint8_t command = Custom_APP_Get_Command();
+	uint8_t commandArgument = Custom_APP_Get_Command_Argument();
+	process_command(command, commandArgument);
 }
 /* USER CODE END 4 */
 

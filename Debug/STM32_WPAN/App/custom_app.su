@@ -1,4 +1,5 @@
-../STM32_WPAN/App/custom_app.c:86:6:Custom_STM_App_Notification	40	static
-../STM32_WPAN/App/custom_app.c:135:6:Custom_APP_Notification	16	static
-../STM32_WPAN/App/custom_app.c:172:6:Custom_APP_Init	4	static
-../STM32_WPAN/App/custom_app.c:181:9:Custom_APP_Get_RxBuffer	4	static
+../STM32_WPAN/App/custom_app.c:87:6:Custom_STM_App_Notification	24	static
+../STM32_WPAN/App/custom_app.c:148:6:Custom_APP_Notification	16	static
+../STM32_WPAN/App/custom_app.c:185:6:Custom_APP_Init	4	static
+../STM32_WPAN/App/custom_app.c:194:9:Custom_APP_Get_Command	4	static
+../STM32_WPAN/App/custom_app.c:200:9:Custom_APP_Get_Command_Argument	4	static

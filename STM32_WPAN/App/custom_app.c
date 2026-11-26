@@ -72,7 +72,8 @@ uint8_t UpdateCharData[512];
 uint8_t NotifyCharData[512];
 uint16_t Connection_Handle;
 /* USER CODE BEGIN PV */
-uint8_t cmdValue = 0;
+uint8_t command = 0;
+uint8_t commandArgument = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -97,10 +98,22 @@ void Custom_STM_App_Notification(Custom_STM_App_Notification_evt_t *pNotificatio
     /* MT_SRV */
     case CUSTOM_STM_RX_WRITE_NO_RESP_EVT:
       /* USER CODE BEGIN CUSTOM_STM_RX_WRITE_NO_RESP_EVT */
-    	uint16_t receivedLength = pNotification->DataTransfered.Length;
-    	uint8_t *receivedData = pNotification->DataTransfered.pPayload;
+//    	uint16_t receivedLength = pNotification->DataTransfered.Length;
+//    	uint8_t *receivedData = pNotification->DataTransfered.pPayload;
 
-    	char safeBuffer[16];
+    	if (pNotification->DataTransfered.Length >= 4U)
+		{
+			const uint8_t *buf = pNotification->DataTransfered.pPayload;
+
+			command = (uint8_t)buf[0];
+			commandArgument = (uint8_t)buf[1];
+
+			UTIL_SEQ_SetTask(1 << CFG_TASK_PROCESS_RX_DATA_ID, CFG_SCH_PRIO_0);
+		}
+
+
+
+    	/*char safeBuffer[16];
 
     	// convert acii string to int
     	if (receivedLength < sizeof(safeBuffer)) {
@@ -109,7 +122,7 @@ void Custom_STM_App_Notification(Custom_STM_App_Notification_evt_t *pNotificatio
 
     	    cmdValue = atoi(safeBuffer);
     	    UTIL_SEQ_SetTask(1 << CFG_TASK_PROCESS_RX_DATA_ID, CFG_SCH_PRIO_0);
-    	}
+    	}*/
 
       /* USER CODE END CUSTOM_STM_RX_WRITE_NO_RESP_EVT */
       break;
@@ -178,9 +191,16 @@ void Custom_APP_Init(void)
 }
 
 /* USER CODE BEGIN FD */
-uint8_t Custom_APP_Get_RxBuffer()
+uint8_t Custom_APP_Get_Command()
 {
-	return cmdValue;
+
+	return command;
+}
+
+uint8_t Custom_APP_Get_Command_Argument()
+{
+
+	return commandArgument;
 }
 /* USER CODE END FD */
 

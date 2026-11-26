@@ -68,7 +68,10 @@ typedef struct
 void Custom_APP_Init(void);
 void Custom_APP_Notification(Custom_App_ConnHandle_Not_evt_t *pNotification);
 /* USER CODE BEGIN EF */
-uint8_t Custom_APP_Get_RxBuffer();
+//uint8_t Custom_APP_Get_RxBuffer();
+
+uint8_t Custom_APP_Get_Command();
+uint8_t Custom_APP_Get_Command_Argument();
 /* USER CODE END EF */
 
 #ifdef __cplusplus

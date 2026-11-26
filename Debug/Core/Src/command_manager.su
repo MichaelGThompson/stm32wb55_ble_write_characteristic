@@ -1,5 +1,5 @@
 ../Core/Src/command_manager.c:4:6:handle_cmd_10	16	static
-../Core/Src/command_manager.c:14:6:handle_cmd_20	16	static
-../Core/Src/command_manager.c:23:6:handle_cmd_30	16	static
-../Core/Src/command_manager.c:32:6:handle_cmd_40	16	static
-../Core/Src/command_manager.c:41:6:process_command	24	static
+../Core/Src/command_manager.c:16:6:handle_cmd_20	16	static
+../Core/Src/command_manager.c:27:6:handle_cmd_30	16	static
+../Core/Src/command_manager.c:38:6:handle_cmd_40	16	static
+../Core/Src/command_manager.c:47:6:process_command	24	static
