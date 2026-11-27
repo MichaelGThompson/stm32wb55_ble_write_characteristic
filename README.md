@@ -10,7 +10,12 @@ The logic analyzer results shown below reflect all LEDs off and then pressing th
 <img width="1205" height="431" alt="Screenshot 2026-11-10 at 4 10 17 PM" src="https://github.com/user-attachments/assets/c73cda30-f11c-47a8-a056-953c79661789" />
 
 
+## BLE Connect
+
 Refactored firmware and iOS app code to toggle the leds individually. Below is a recording of the new BLE Connect app in use:
 
-https://github.com/user-attachments/assets/2bfde7f1-dbcf-406f-87a8-1aafc5a75de2
+
+https://github.com/user-attachments/assets/db150256-99a7-4bfb-8e3a-67730680705c
+
+
 
